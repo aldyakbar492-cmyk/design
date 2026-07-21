@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Love.css</title>
+    <style>
+      :root {
+        --bg: #0b090a;
+        --card-bg: #161a1d;
+        --border: #a4161a;
+        --accent: #e5383b;
+        --text-muted: #c9c9c9;
+        --stem: #2b9348;
+        --leaf: #55a630;
+        --petal-in: #ba181b;
+        --petal-out: #660708;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background: var(--bg);
+        font-family: "Courier New", Courier, monospace;
+        color: var(--text-muted);
+        overflow-x: hidden;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        position: relative;
+      }
+
+      /* ---------- BACKGROUND AMBIENCE ---------- */
+      .bg-layer {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #ffffff;
+        border-radius: 50%;
+        opacity: 0.15;
+        animation: twinkle 3s ease-in-out infinite;
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.7;
+          transform: scale(1.6);
+        }
+      }
+
+      .floater {
+        position: absolute;
+        bottom: -40px;
+        font-size: 1rem;
+        opacity: 0;
+        will-change: transform, opacity;
+        animation-name: float-up;
+        animation-timing-function: ease-in;
+        animation-fill-mode: forwards;
+      }
+
+      @keyframes float-up {
+        0% {
+          transform: translateY(0) translateX(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.85;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(-105vh) translateX(var(--drift)) rotate(var(--spin));
+          opacity: 0;
+        }
+      }
+
+      .card,
+      .garden,
+      .final-text {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ---------- CARD ---------- */
+      .card {
+        width: min(90vw, 360px);
+        background: var(--card-bg);
+        border: 2px solid var(--border);
+        border-radius: 20px;
+        box-shadow:
+          0 0 30px rgba(164, 22, 26, 0.35),
+          0 10px 40px rgba(0, 0, 0, 0.6);
+        padding: 36px 28px;
+        text-align: center;
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s ease;
+      }
+
+      .card.fade-out {
+        opacity: 0;
+        transform: scale(0.92);
+        pointer-events: none;
+      }
+
+      .card h1 {
+        color: var(--accent);
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+        margin: 0 0 18px 0;
+        text-shadow: 0 0 12px rgba(229, 56, 59, 0.5);
+      }
+
+      .heart {
+        font-size: 4rem;
+        color: var(--accent);
+        display: inline-block;
+        animation: pulse 1.6s ease-in-out infinite;
+        filter: drop-shadow(0 0 10px rgba(229, 56, 59, 0.6));
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.15);
+        }
+      }
+
+      .subtitle {
+        margin: 0 0 22px 0;
+        font-size: 0.7rem;
+        color: #8d8d8d;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .status-text {
+        margin: 18px 0 8px 0;
+        font-size: 0.85rem;
+        color: #d9d9d9;
+        min-height: 1.2em;
+        letter-spacing: 0.3px;
+      }
+
+      .status-text::after {
+        content: "";
+        display: inline-block;
+        width: 2px;
+        height: 0.9em;
+        background: var(--accent);
+        margin-left: 2px;
+        vertical-align: -2px;
+        animation: blink 0.9s step-end infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 5px;
+        background: #2a2a2d;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 0 0 24px 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--border), var(--accent));
+        transition: width 0.5s ease;
+        border-radius: 4px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 14px 0;
+        border: none;
+        border-radius: 10px;
+        font-family: inherit;
+        font-weight: bold;
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          opacity 0.3s ease,
+          background 0.3s ease,
+          color 0.3s ease;
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn:hover:not(:disabled) {
+        transform: scale(1.03);
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        color: #9a9a9a;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .btn {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ripple {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.55);
+        transform: scale(0);
+        animation: ripple-anim 0.7s ease-out forwards;
+        pointer-events: none;
+      }
+
+      @keyframes ripple-anim {
+        to {
+          transform: scale(3.2);
+          opacity: 0;
+        }
+      }
+
+      /* ---------- GARDEN ---------- */
+      .garden {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 70vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        opacity: 0;
+        transition: opacity 1s ease;
+        pointer-events: none;
+      }
+
+      .garden.visible {
+        opacity: 1;
+      }
+
+      .stem-wrap {
+        position: relative;
+        width: 6px;
+        height: 220px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+
+      .stem {
+        width: 4px;
+        height: 0px;
+        background: linear-gradient(to top, var(--stem), #3fb95f);
+        border-radius: 4px;
+        transition: height 3s cubic-bezier(0.34, 1.2, 0.4, 1);
+        box-shadow: 0 0 8px rgba(43, 147, 72, 0.5);
+      }
+
+      .leaf {
+        position: absolute;
+        width: 34px;
+        height: 18px;
+        background: var(--leaf);
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        opacity: 0;
+        transition:
+          opacity 1.2s ease,
+          transform 1.2s ease;
+        box-shadow: 0 0 6px rgba(85, 166, 48, 0.4);
+      }
+
+      .leaf.show {
+        opacity: 1;
+      }
+
+      .leaf-left {
+        bottom: 35%;
+        left: -30px;
+        transform: rotate(25deg) scale(0.3);
+        transform-origin: right center;
+      }
+      .leaf-left.show {
+        transform: rotate(25deg) scale(1);
+      }
+
+      .leaf-right {
+        bottom: 50%;
+        right: -30px;
+        transform: rotate(-25deg) scale(0.3);
+        transform-origin: left center;
+      }
+      .leaf-right.show {
+        transform: rotate(-25deg) scale(1);
+      }
+
+      /* ---------- FLOWER ---------- */
+      .flower {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        width: 0;
+        height: 0;
+      }
+
+      .petal {
+        position: absolute;
+        width: 34px;
+        height: 52px;
+        left: -17px;
+        top: -52px;
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        background: radial-gradient(circle at 50% 30%, var(--petal-in) 0%, var(--petal-out) 85%);
+        transform-origin: 50% 100%;
+        transform: rotate(var(--angle)) scale(0);
+        opacity: 0;
+        transition:
+          transform 0.9s cubic-bezier(0.34, 1.4, 0.4, 1),
+          opacity 0.7s ease;
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+      }
+
+      .petal.bloom {
+        transform: rotate(var(--angle)) scale(1);
+        opacity: 1;
+      }
+
+      /* ---------- FINAL MESSAGE ---------- */
+      .final-wrap {
+        position: absolute;
+        bottom: 5vh;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90vw;
+        max-width: 420px;
+        text-align: center;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .final-text {
+        color: var(--accent);
+        font-size: 1.15rem;
+        text-align: center;
+        opacity: 0;
+        margin: 6px 0;
+        transform: translateY(20px);
+        transition:
+          opacity 1.2s ease,
+          transform 1.2s ease;
+        text-shadow: 0 0 10px rgba(229, 56, 59, 0.4);
+      }
+
+      .final-text.show {
+        opacity: 1;
+        transform: translateY(0px);
+      }
+
+      .final-text.sub {
+        color: #c9c9c9;
+        font-size: 0.8rem;
+        letter-spacing: 0.5px;
+      }
+
+      .final-text.sign {
+        color: #7a7a7a;
+        font-size: 0.7rem;
+        margin-top: 14px;
+      }
+
+      /* ---------- FALLING PETALS (ambient, post-bloom) ---------- */
+      .falling-petal {
+        position: absolute;
+        top: -30px;
+        width: 12px;
+        height: 16px;
+        border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        background: radial-gradient(circle at 50% 30%, var(--petal-in) 0%, var(--petal-out) 85%);
+        opacity: 0;
+        animation-name: petal-fall;
+        animation-timing-function: linear;
+        animation-fill-mode: forwards;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      @keyframes petal-fall {
+        0% {
+          transform: translateY(0) translateX(0) rotate(0deg);
+          opacity: 0;
+        }
+        8% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(105vh) translateX(var(--drift)) rotate(var(--spin));
+          opacity: 0.15;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .final-text {
+          font-size: 0.95rem;
+        }
+        .final-text.sub {
+          font-size: 0.72rem;
+        }
+        .card h1 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-layer" id="bgLayer"></div>
+
+    <div class="card" id="card">
+      <h1>Love.you</h1>
+      <p class="subtitle">tunggu bentar ya...</p>
+      <div class="heart">❤️</div>
+      <p class="status-text" id="statusText">iya masih loading tunggu aja</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <button class="btn" id="mainBtn" disabled>sabar....</button>
+    </div>
+
+    <div class="garden" id="garden">
+      <div class="stem-wrap">
+        <div class="stem" id="stem"></div>
+        <div class="leaf leaf-left" id="leafLeft"></div>
+        <div class="leaf leaf-right" id="leafRight"></div>
+        <div class="flower" id="flower"></div>
+      </div>
+    </div>
+
+    <div class="final-wrap">
+      <p class="final-text" id="finalText1">i coded this for you 🌹</p>
+      <p class="final-text sub" id="finalText2">every petal, one line of code at a time</p>
+      <p class="final-text sign" id="finalText3">— with love, from your favorite dev</p>
+    </div>
+
+    <script>
+      (function () {
+        const statusText = document.getElementById("statusText");
+        const progressFill = document.getElementById("progressFill");
+        const mainBtn = document.getElementById("mainBtn");
+        const card = document.getElementById("card");
+        const garden = document.getElementById("garden");
+        const stem = document.getElementById("stem");
+        const leafLeft = document.getElementById("leafLeft");
+        const leafRight = document.getElementById("leafRight");
+        const flower = document.getElementById("flower");
+        const finalText1 = document.getElementById("finalText1");
+        const finalText2 = document.getElementById("finalText2");
+        const finalText3 = document.getElementById("finalText3");
+        const bgLayer = document.getElementById("bgLayer");
+
+        // ---------- AMBIENT BACKGROUND: bintang kedap-kedip ----------
+        function spawnStars(count) {
+          for (let i = 0; i < count; i++) {
+            const star = document.createElement("div");
+            star.className = "star";
+            star.style.left = Math.random() * 100 + "vw";
+            star.style.top = Math.random() * 100 + "vh";
+            star.style.animationDelay = Math.random() * 3 + "s";
+            bgLayer.appendChild(star);
+          }
+        }
+        spawnStars(40);
+
+        // ---------- AMBIENT BACKGROUND: hati & kilauan melayang ----------
+        const floaterEmojis = ["💕", "✨", "💖", "🌹", "💗"];
+
+        function spawnFloater() {
+          const el = document.createElement("div");
+          el.className = "floater";
+          el.textContent = floaterEmojis[Math.floor(Math.random() * floaterEmojis.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.fontSize = 0.8 + Math.random() * 1.2 + "rem";
+          el.style.setProperty("--drift", Math.random() * 120 - 60 + "px");
+          el.style.setProperty("--spin", Math.random() * 360 - 180 + "deg");
+          const duration = 7 + Math.random() * 6;
+          el.style.animationDuration = duration + "s";
+          bgLayer.appendChild(el);
+          setTimeout(() => el.remove(), duration * 1000 + 200);
+        }
+
+        setInterval(spawnFloater, 900);
+        for (let i = 0; i < 4; i++) {
+          setTimeout(spawnFloater, i * 300);
+        }
+
+        // ---------- Tahap 1: Pre-loading loop (dengan efek mengetik) ----------
+        const loadingMessages = [
+          "Loading Love.css ...",
+          "Importing feelings.css ...",
+          "Growing digital petals ...",
+          "Calibrating heartbeat sync ...",
+          "Optimizing 3D rendering ...",
+          "Sprinkling a bit of magic ...",
+          "Compiling affection.js ...",
+          "Almost there, hang tight ...",
+          "Ready to bloom!",
+        ];
+
+        let step = 0;
+
+        function typeText(text, onDone) {
+          statusText.textContent = "";
+          let charIndex = 0;
+
+          function typeChar() {
+            if (charIndex <= text.length) {
+              statusText.textContent = text.slice(0, charIndex);
+              charIndex++;
+              setTimeout(typeChar, 22 + Math.random() * 30);
+            } else if (onDone) {
+              onDone();
+            }
+          }
+          typeChar();
+        }
+
+        function nextLoadingStep() {
+          const progress = Math.round(((step + 1) / loadingMessages.length) * 100);
+          progressFill.style.width = progress + "%";
+
+          typeText(loadingMessages[step], () => {
+            step++;
+            if (step < loadingMessages.length) {
+              const delay = 550 + Math.random() * 500;
+              setTimeout(nextLoadingStep, delay);
+            } else {
+              // Loading selesai, aktifkan tombol
+              mainBtn.disabled = false;
+              mainBtn.textContent = "TAP TO BLOOM";
+            }
+          });
+        }
+
+        setTimeout(nextLoadingStep, 800);
+
+        // ---------- Tahap 2: Ripple + Fade-out kartu ----------
+        mainBtn.addEventListener("click", (e) => {
+          if (mainBtn.disabled) return;
+
+          // efek ripple di titik klik
+          const rect = mainBtn.getBoundingClientRect();
+          const ripple = document.createElement("span");
+          const size = Math.max(rect.width, rect.height);
+          ripple.className = "ripple";
+          ripple.style.width = ripple.style.height = size + "px";
+          ripple.style.left = e.clientX - rect.left - size / 2 + "px";
+          ripple.style.top = e.clientY - rect.top - size / 2 + "px";
+          mainBtn.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 700);
+
+          mainBtn.disabled = true;
+          card.classList.add("fade-out");
+
+          setTimeout(() => {
+            card.style.display = "none";
+            startGrowth();
+          }, 900 + 400); // delay setelah fade-out
+        });
+
+        // ---------- Tahap 3: Pertumbuhan batang ----------
+        function startGrowth() {
+          garden.classList.add("visible");
+
+          // beri browser sedikit waktu untuk render sebelum transisi tinggi
+          requestAnimationFrame(() => {
+            setTimeout(() => {
+              stem.style.height = "200px";
+            }, 100);
+          });
+
+          // Munculkan daun di tengah pertumbuhan batang
+          setTimeout(() => {
+            leafLeft.classList.add("show");
+          }, 1400);
+
+          setTimeout(() => {
+            leafRight.classList.add("show");
+          }, 1700);
+
+          // Setelah batang selesai tumbuh (~3s), mulai mekar
+          setTimeout(() => {
+            buildAndBloomRose();
+          }, 3200);
+        }
+
+        // ---------- Tahap 4: Procedural Bloom ----------
+        function buildAndBloomRose() {
+          // 5 lapisan, dari luar ke dalam
+          const layers = [
+            { count: 12, sizeScale: 1.15, baseDelay: 0 },
+            { count: 10, sizeScale: 1.0, baseDelay: 260 },
+            { count: 8, sizeScale: 0.82, baseDelay: 520 },
+            { count: 6, sizeScale: 0.6, baseDelay: 780 },
+            { count: 4, sizeScale: 0.4, baseDelay: 1040 },
+          ];
+
+          const petalEls = [];
+
+          layers.forEach((layer, layerIndex) => {
+            for (let i = 0; i < layer.count; i++) {
+              const petal = document.createElement("div");
+              petal.className = "petal";
+
+              // Sudut = (indeks / total) * 360 + variasi acak
+              const baseAngle = (i / layer.count) * 360;
+              const jitter = (Math.random() - 0.5) * 14; // variasi acak sudut
+              const angle = baseAngle + jitter;
+
+              petal.style.setProperty("--angle", angle + "deg");
+              petal.style.width = 34 * layer.sizeScale + "px";
+              petal.style.height = 52 * layer.sizeScale + "px";
+              petal.style.left = -17 * layer.sizeScale + "px";
+              petal.style.top = -52 * layer.sizeScale + "px";
+              petal.style.zIndex = layers.length - layerIndex; // lapisan luar di belakang
+
+              flower.appendChild(petal);
+              petalEls.push({ el: petal, layerIndex });
+            }
+          });
+
+          // Mekar dari lapisan luar ke dalam, dengan sedikit jeda acak per kelopak
+          petalEls.forEach(({ el, layerIndex }) => {
+            const layerBaseDelay = layers[layerIndex].baseDelay;
+            const randomJitterDelay = Math.random() * 220;
+            const totalDelay = layerBaseDelay + randomJitterDelay;
+
+            setTimeout(() => {
+              el.classList.add("bloom");
+            }, totalDelay);
+          });
+
+          // ---------- Tahap 5: Pesan akhir (berlapis, muncul satu per satu) ----------
+          const lastLayerFinish = layers[layers.length - 1].baseDelay + 900;
+
+          setTimeout(() => {
+            finalText1.classList.add("show");
+          }, lastLayerFinish + 500);
+
+          setTimeout(() => {
+            finalText2.classList.add("show");
+          }, lastLayerFinish + 1300);
+
+          setTimeout(() => {
+            finalText3.classList.add("show");
+          }, lastLayerFinish + 2100);
+
+          // ---------- Ambient: kelopak berjatuhan perlahan setelah mekar sempurna ----------
+          setTimeout(startPetalRain, lastLayerFinish + 1000);
+        }
+
+        function spawnFallingPetal() {
+          const petal = document.createElement("div");
+          petal.className = "falling-petal";
+          petal.style.left = Math.random() * 100 + "vw";
+          petal.style.setProperty("--drift", Math.random() * 100 - 50 + "px");
+          petal.style.setProperty("--spin", Math.random() * 360 + "deg");
+          const duration = 6 + Math.random() * 5;
+          petal.style.animationDuration = duration + "s";
+          document.body.appendChild(petal);
+          setTimeout(() => petal.remove(), duration * 1000 + 200);
+        }
+
+        function startPetalRain() {
+          spawnFallingPetal();
+          setInterval(spawnFallingPetal, 1400);
+        }
+      })();
+    </script>
+  </body>
+</html>
